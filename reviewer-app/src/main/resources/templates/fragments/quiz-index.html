@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${deck.title()}">Problems</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<main class="wrap">
+  <a class="back" th:href="@{/}">← all decks</a>
+  <h1 th:text="${deck.title()}"></h1>
+  <p class="muted" th:text="${deck.description()}"></p>
+
+  <div class="problem-list">
+    <a class="problem-card" th:each="p : ${problems}"
+       th:href="@{/quiz/{d}/{pid}(d=${deck.id()},pid=${p.id()})}">
+      <div class="pc-title" th:text="${p.title()}"></div>
+      <div class="pc-meta">
+        <span th:text="${#lists.size(p.steps())} + ' steps'"></span>
+        <span class="tag" th:each="t : ${p.tags()}" th:text="${t}"></span>
+      </div>
+    </a>
+  </div>
+</main>
+</body>
+</html>

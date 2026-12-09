@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${problem.title()}">Problem</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" th:href="@{/quiz/{d}(d=${deck.id()})}" th:text="'← ' + ${deck.title()}"></a>
+
+  <header class="problem-header">
+    <h1 th:text="${problem.title()}"></h1>
+    <p class="statement" th:text="${problem.statement()}"></p>
+  </header>
+
+  <div class="progress"><div id="progress-fill" class="bar" style="width:0%"></div></div>
+
+  <section id="steps">
+    <div th:replace="~{fragments/steps :: active(${firstStep}, 1, ${total}, ${deck.id()}, ${problem.id()}, null, '')}"></div>
+  </section>
+</main>
+
+<script>
+  function focusActive() {
+    const el = document.querySelector('.step.active .answer-input');
+    if (el) { el.focus(); el.select(); }
+  }
+  document.body.addEventListener('htmx:afterSwap', focusActive);
+  focusActive();
+</script>
+</body>
+</html>

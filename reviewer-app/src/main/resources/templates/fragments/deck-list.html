@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Reviewers</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+  <h1>Reviewers</h1>
+  <div class="deck-grid">
+    <a class="deck-card" th:each="b : ${decks}" th:href="@{/quiz/{id}(id=${b.deck().id()})}">
+        <h2 th:text="${b.deck().title()}"></h2>
+        <p th:text="${b.deck().description()}"></p>
+        <small th:text="${#lists.size(b.problems())} + ' problems'"></small>
+    </a>
+    
+  </div>
+</body>
+</html>

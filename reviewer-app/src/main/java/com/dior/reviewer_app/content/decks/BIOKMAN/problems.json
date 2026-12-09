@@ -1,0 +1,146 @@
+[
+  {
+    "id": "stoich-agno3",
+    "title": "AgNO₃ / Na₂CO₃ stoichiometry",
+    "statement": "What mass of AgNO₃ (169.9 g/mol) is needed to convert 2.33 g of Na₂CO₃ (106.0 g/mol) to Ag₂CO₃? Equation: Na₂CO₃ + 2AgNO₃ → Ag₂CO₃ + 2NaNO₃",
+    "tags": ["stoichiometry"],
+    "steps": [
+      {
+        "id": "s1",
+        "prompt": "How many moles of Na₂CO₃ are in 2.33 g?",
+        "kind": "NUMERIC",
+        "expected": "0.02198",
+        "tolerance": 0.0002,
+        "unit": "mol",
+        "hint": "n = mass ÷ molar mass.",
+        "explanation": "n(Na₂CO₃) = 2.33 g ÷ 106.0 g/mol = 0.02198 mol"
+      },
+      {
+        "id": "s2",
+        "prompt": "How many moles of AgNO₃ are required? Use the 1:2 ratio from the balanced equation.",
+        "kind": "NUMERIC",
+        "expected": "0.04396",
+        "tolerance": 0.0004,
+        "unit": "mol",
+        "hint": "For every 1 mol Na₂CO₃ you need 2 mol AgNO₃.",
+        "explanation": "0.02198 mol × 2 = 0.04396 mol AgNO₃"
+      },
+      {
+        "id": "s3",
+        "prompt": "What mass of AgNO₃ is that?",
+        "kind": "NUMERIC",
+        "expected": "7.47",
+        "tolerance": 0.05,
+        "unit": "g",
+        "hint": "mass = moles × molar mass.",
+        "explanation": "0.04396 mol × 169.9 g/mol = 7.47 g"
+      }
+    ]
+  },
+  {
+    "id": "titration-hcl-naoh",
+    "title": "HCl titrated with NaOH (pre-equivalence)",
+    "statement": "25.0 mL of 0.100 M HCl is titrated with 0.100 M NaOH. Find the pH after 10.0 mL of NaOH has been added.",
+    "tags": ["titration", "acid-base"],
+    "steps": [
+      {
+        "id": "s1",
+        "prompt": "How many moles of H⁺ were present initially? (25.0 mL of 0.100 M HCl)",
+        "kind": "NUMERIC",
+        "expected": "0.0025",
+        "tolerance": 0.00005,
+        "unit": "mol",
+        "hint": "Convert mL to L first.",
+        "explanation": "n = 0.100 M × 0.0250 L = 2.50 × 10⁻³ mol"
+      },
+      {
+        "id": "s2",
+        "prompt": "How many moles of OH⁻ were added? (10.0 mL of 0.100 M NaOH)",
+        "kind": "NUMERIC",
+        "expected": "0.0010",
+        "tolerance": 0.00005,
+        "unit": "mol",
+        "hint": "Same formula: M × V(L).",
+        "explanation": "n = 0.100 M × 0.0100 L = 1.00 × 10⁻³ mol"
+      },
+      {
+        "id": "s3",
+        "prompt": "How many moles of H⁺ remain unreacted?",
+        "kind": "NUMERIC",
+        "expected": "0.0015",
+        "tolerance": 0.00005,
+        "unit": "mol",
+        "hint": "Strong acid + strong base react 1:1. Subtract.",
+        "explanation": "2.50 × 10⁻³ − 1.00 × 10⁻³ = 1.50 × 10⁻³ mol H⁺"
+      },
+      {
+        "id": "s4",
+        "prompt": "What is [H⁺] in the combined solution?",
+        "kind": "NUMERIC",
+        "expected": "0.0429",
+        "tolerance": 0.0005,
+        "unit": "M",
+        "hint": "Total volume = 25.0 mL + 10.0 mL.",
+        "explanation": "[H⁺] = 1.50 × 10⁻³ mol ÷ 0.0350 L = 0.0429 M"
+      },
+      {
+        "id": "s5",
+        "prompt": "What is the pH? (2 decimal places)",
+        "kind": "NUMERIC",
+        "expected": "1.37",
+        "tolerance": 0.02,
+        "unit": "pH",
+        "hint": "pH = −log₁₀[H⁺].",
+        "explanation": "pH = −log₁₀(0.0429) = 1.37"
+      }
+    ]
+  },
+  {
+    "id": "concentration-ww-to-molarity",
+    "title": "37% w/w HCl → molarity",
+    "statement": "Concentrated hydrochloric acid is 37.0% w/w HCl with a density of 1.19 g/mL. Molar mass of HCl = 36.46 g/mol. Find its molar concentration.",
+    "tags": ["concentration"],
+    "steps": [
+      {
+        "id": "s1",
+        "prompt": "What is the mass of 1.00 L of this solution?",
+        "kind": "NUMERIC",
+        "expected": "1190",
+        "tolerance": 10,
+        "unit": "g",
+        "hint": "density × volume, with volume in mL.",
+        "explanation": "1.19 g/mL × 1000 mL = 1190 g"
+      },
+      {
+        "id": "s2",
+        "prompt": "What mass of HCl does that 1.00 L contain?",
+        "kind": "NUMERIC",
+        "expected": "440.3",
+        "tolerance": 5,
+        "unit": "g",
+        "hint": "37.0% by mass of the solution mass.",
+        "explanation": "0.370 × 1190 g = 440.3 g HCl"
+      },
+      {
+        "id": "s3",
+        "prompt": "How many moles of HCl is that?",
+        "kind": "NUMERIC",
+        "expected": "12.08",
+        "tolerance": 0.05,
+        "unit": "mol",
+        "hint": "Divide by 36.46 g/mol.",
+        "explanation": "440.3 g ÷ 36.46 g/mol = 12.08 mol"
+      },
+      {
+        "id": "s4",
+        "prompt": "So what is the molarity of the concentrated acid?",
+        "kind": "NUMERIC",
+        "expected": "12.1",
+        "tolerance": 0.1,
+        "unit": "M",
+        "hint": "Moles per liter of solution.",
+        "explanation": "12.08 mol ÷ 1.00 L = 12.1 M"
+      }
+    ]
+  }
+]

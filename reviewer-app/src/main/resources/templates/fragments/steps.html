@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- ============ ACTIVE STEP (input form) ============ -->
+<div th:fragment="active(step, idx, total, deckId, problemId, error, value)" class="step active">
+  <div class="step-head">
+    <span class="step-num" th:text="${idx}">1</span>
+    <span class="step-prompt" th:text="${step.prompt()}">Prompt</span>
+    <span class="step-of" th:text="|Step ${idx} of ${total}|"></span>
+  </div>
+
+  <form th:attr="hx-post=@{/quiz/{d}/{p}/step/{n}(d=${deckId},p=${problemId},n=${idx})}"
+        hx-target="closest .step" hx-swap="outerHTML" hx-disabled-elt="find button">
+    <div class="input-row">
+      <input type="text" name="answer" autocomplete="off" spellcheck="false"
+             th:value="${value}" placeholder="Your answer…" class="answer-input">
+      <span class="unit" th:if="${step.unit()}" th:text="${step.unit()}"></span>
+      <button type="submit" class="check-btn">Check</button>
+    </div>
+    <div class="error" th:if="${error}" th:text="${error}"></div>
+  </form>
+
+  <details class="hint" th:if="${step.hint()}">
+    <summary>Need a hint?</summary>
+    <p th:text="${step.hint()}"></p>
+  </details>
+</div>
+
+<!-- ============ SOLVED STEP ============ -->
+<div th:fragment="solved(step, idx, userAnswer)" class="step solved">
+  <div class="step-head">
+    <span class="step-num ok">✓</span>
+    <span class="step-prompt" th:text="${step.prompt()}"></span>
+  </div>
+  <div class="answer-line">
+    <span class="you" th:text="${userAnswer}"></span>
+    <span class="unit" th:if="${step.unit()}" th:text="${step.unit()}"></span>
+  </div>
+  <div class="explain" th:if="${step.explanation()}" th:text="${step.explanation()}"></div>
+</div>
+
+<!-- ============ RESPONSE: solved + next (or done) ============ -->
+<th:block th:fragment="result(step, idx, total, deckId, problemId, userAnswer, nextStep)">
+
+  <!-- out-of-band progress update (delete these 2 lines if it ever misbehaves) -->
+  <div id="progress-fill" class="bar" hx-swap-oob="true"
+       th:style="'width:' + ${(idx * 100.0) / total} + '%'"></div>
+
+  <div th:replace="~{fragments/steps :: solved(${step}, ${idx}, ${userAnswer})}"></div>
+
+  <div th:if="${nextStep != null}"
+       th:replace="~{fragments/steps :: active(${nextStep}, ${idx + 1}, ${total}, ${deckId}, ${problemId}, null, '')}"></div>
+
+  <div th:if="${nextStep == null}" class="done-card">
+    <div class="done-title">Problem complete ✓</div>
+    <p>All <span th:text="${total}"></span> steps solved.</p>
+    <a class="btn" th:href="@{/quiz/{d}(d=${deckId})}">Back to problems</a>
+  </div>
+</th:block>
+
+</body>
+</html>
