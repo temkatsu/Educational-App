@@ -13,8 +13,11 @@
   <form th:attr="hx-post=@{/quiz/{d}/{p}/step/{n}(d=${deckId},p=${problemId},n=${idx})}"
         hx-target="closest .step" hx-swap="outerHTML" hx-disabled-elt="find button">
     <div class="input-row">
+      <div class="kbd-hint">Press <kbd>Enter</kbd> to check</div>
       <input type="text" name="answer" autocomplete="off" spellcheck="false"
-             th:value="${value}" placeholder="Your answer…" class="answer-input">
+        th:value="${value}" placeholder="Type your answer here…"
+        th:classappend="${error != null} ? 'has-error' : ''"
+        class="answer-input">
       <span class="unit" th:if="${step.unit()}" th:text="${step.unit()}"></span>
       <button type="submit" class="check-btn">Check</button>
     </div>
@@ -42,8 +45,11 @@
 
 <!-- ============ RESPONSE: solved + next (or done) ============ -->
 <th:block th:fragment="result(step, idx, total, deckId, problemId, userAnswer, nextStep)">
+  
 
   <!-- out-of-band progress update (delete these 2 lines if it ever misbehaves) -->
+   <div id="progress-text" hx-swap-oob="true"
+     th:text="|Step ${idx} of ${total}|"></div>
   <div id="progress-fill" class="bar" hx-swap-oob="true"
        th:style="'width:' + ${(idx * 100.0) / total} + '%'"></div>
 
@@ -52,9 +58,10 @@
   <div th:if="${nextStep != null}"
        th:replace="~{fragments/steps :: active(${nextStep}, ${idx + 1}, ${total}, ${deckId}, ${problemId}, null, '')}"></div>
 
-  <div th:if="${nextStep == null}" class="done-card">
-    <div class="done-title">Problem complete ✓</div>
-    <p>All <span th:text="${total}"></span> steps solved.</p>
+  <div class="done-card">
+    <div class="done-mark">✓</div>
+    <div class="done-title">All done! 🎉</div>
+    <p>You solved all <span th:text="${total}"></span> steps.</p>
     <a class="btn" th:href="@{/quiz/{d}(d=${deckId})}">Back to problems</a>
   </div>
 </th:block>
