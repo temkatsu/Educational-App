@@ -3,29 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Reviewers</title>
+  <title>Dior's Reviewer App</title>
   <link rel="stylesheet" th:href="@{/style.css}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 <main class="wrap">
   <header class="home-header">
-    <h1 class="page-title">Your Reviewers</h1>
-    <p class="home-subtitle">Pick a deck and start practicing</p>
+    <h1 class="page-title">Ayi's Reviewers by Dior</h1>
+    <p class="home-subtitle">Pick a subject to start practicing! </p>
   </header>
 
   <div class="deck-grid">
     <a class="deck-card" th:each="b : ${decks}" th:href="@{/quiz/{id}(id=${b.deck().id()})}">
       <div class="deck-card-top">
         <h2 th:text="${b.deck().title()}"></h2>
-        <span class="pill" th:text="|${#lists.size(b.problems())} problems|"></span>
       </div>
       <p th:text="${b.deck().description()}"></p>
-      <div class="deck-tags">
-        <span class="tag" th:each="t : ${b.deck().tags()}" th:text="${t}"></span>
-      </div>
     </a>
   </div>
 </main>
