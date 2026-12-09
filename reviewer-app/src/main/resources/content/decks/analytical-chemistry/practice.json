@@ -1,0 +1,99 @@
+[
+  {
+    "id": "stoich-agno3-random",
+    "title": "Practice: AgNO₃ / Na₂CO₃ stoichiometry",
+    "statementTemplate": "What mass of AgNO₃ (169.9 g/mol) is needed to convert {mass|2f} g of Na₂CO₃ (106.0 g/mol) to Ag₂CO₃? Equation: Na₂CO₃ + 2AgNO₃ → Ag₂CO₃ + 2NaNO₃",
+    "tags": ["stoichiometry"],
+    "variables": {
+      "mass": { "min": 1.5, "max": 5.0, "precision": 2 }
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "promptTemplate": "How many moles of Na₂CO₃ are in {mass|2f} g?",
+        "expression": "mass / 106.0",
+        "toleranceRel": 0.01,
+        "unitTemplate": "mol",
+        "hintTemplate": "n = mass ÷ molar mass.",
+        "explanationTemplate": "n = {mass|2f} g ÷ 106.0 g/mol = {s1} mol"
+      },
+      {
+        "id": "s2",
+        "promptTemplate": "How many moles of AgNO₃ are required? Use the 1:2 ratio.",
+        "expression": "s1 * 2",
+        "toleranceRel": 0.01,
+        "unitTemplate": "mol",
+        "hintTemplate": "Multiply moles of Na₂CO₃ by 2.",
+        "explanationTemplate": "{s1} mol × 2 = {s2} mol AgNO₃"
+      },
+      {
+        "id": "s3",
+        "promptTemplate": "What mass of AgNO₃ is that?",
+        "expression": "s2 * 169.9",
+        "toleranceRel": 0.02,
+        "unitTemplate": "g",
+        "hintTemplate": "mass = moles × molar mass.",
+        "explanationTemplate": "{s2} mol × 169.9 g/mol = {s3} g"
+      }
+    ]
+  },
+  {
+    "id": "titration-hcl-naoh-random",
+    "title": "Practice: HCl titrated with NaOH",
+    "statementTemplate": "{volA|1f} mL of {concA|3f} M HCl is titrated with {concB|3f} M NaOH. Find the pH after {volB|1f} mL of NaOH has been added.",
+    "tags": ["titration", "acid-base"],
+    "variables": {
+      "volA":  { "min": 20.0, "max": 30.0, "precision": 1 },
+      "concA": { "min": 0.05, "max": 0.20, "precision": 3 },
+      "concB": { "min": 0.05, "max": 0.20, "precision": 3 },
+      "volB":  { "min": 5.0,  "max": 15.0, "precision": 1 }
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "promptTemplate": "How many moles of H⁺ were present initially? ({volA|1f} mL of {concA|3f} M HCl)",
+        "expression": "volA / 1000.0 * concA",
+        "toleranceRel": 0.01,
+        "unitTemplate": "mol",
+        "hintTemplate": "Convert mL to L first.",
+        "explanationTemplate": "n = {concA|3f} M × {volA|1f} mL ÷ 1000 = {s1} mol"
+      },
+      {
+        "id": "s2",
+        "promptTemplate": "How many moles of OH⁻ were added? ({volB|1f} mL of {concB|3f} M NaOH)",
+        "expression": "volB / 1000.0 * concB",
+        "toleranceRel": 0.01,
+        "unitTemplate": "mol",
+        "hintTemplate": "Same formula: M × V(L).",
+        "explanationTemplate": "n = {concB|3f} M × {volB|1f} mL ÷ 1000 = {s2} mol"
+      },
+      {
+        "id": "s3",
+        "promptTemplate": "How many moles of H⁺ remain unreacted?",
+        "expression": "s1 - s2",
+        "toleranceRel": 0.02,
+        "unitTemplate": "mol",
+        "hintTemplate": "Strong acid + strong base react 1:1. Subtract.",
+        "explanationTemplate": "{s1} − {s2} = {s3} mol H⁺"
+      },
+      {
+        "id": "s4",
+        "promptTemplate": "What is [H⁺] in the combined solution?",
+        "expression": "s3 / ((volA + volB) / 1000.0)",
+        "toleranceRel": 0.02,
+        "unitTemplate": "M",
+        "hintTemplate": "Divide by total volume in liters.",
+        "explanationTemplate": "[H⁺] = {s3} mol ÷ {volA + volB|1f} mL × 1000 = {s4} M"
+      },
+      {
+        "id": "s5",
+        "promptTemplate": "What is the pH?",
+        "expression": "-T(Math).log10(s4)",
+        "toleranceRel": 0.02,
+        "unitTemplate": "pH",
+        "hintTemplate": "pH = −log₁₀[H⁺].",
+        "explanationTemplate": "pH = −log₁₀({s4}) = {s5}"
+      }
+    ]
+  }
+]

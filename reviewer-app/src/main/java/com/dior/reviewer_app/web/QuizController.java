@@ -27,6 +27,7 @@ public class QuizController {
         var bundle = content.get(deckId);
         m.addAttribute("deck", bundle.deck());
         m.addAttribute("problems", bundle.problems());
+        m.addAttribute("practiceProblems", bundle.practiceProblems());
         return "quiz-index";
     }
 
@@ -38,15 +39,15 @@ public class QuizController {
         m.addAttribute("problem", p);
         m.addAttribute("firstStep", p.steps().get(0));
         m.addAttribute("total", p.steps().size());
+        m.addAttribute("deckId", deckId);
+        m.addAttribute("problemId", problemId);
+        m.addAttribute("formAction", "/quiz/" + deckId + "/" + problemId + "/step/");
         return "problem";
     }
 
     @PostMapping("/{deckId}/{problemId}/step/{idx}")
-    public String submit(@PathVariable String deckId,
-                         @PathVariable String problemId,
-                         @PathVariable int idx,
-                         @RequestParam(required = false) String answer,
-                         Model m) {
+    public String submit(@PathVariable String deckId, @PathVariable String problemId,
+                         @PathVariable int idx, @RequestParam String answer, Model m) {
         Problem p = content.getProblem(deckId, problemId);
         int total = p.steps().size();
         if (idx < 1 || idx > total) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
@@ -56,6 +57,7 @@ public class QuizController {
 
         m.addAttribute("deckId", deckId);
         m.addAttribute("problemId", problemId);
+        m.addAttribute("formAction", "/quiz/" + deckId + "/" + problemId + "/step/");
         m.addAttribute("total", total);
         m.addAttribute("step", step);
         m.addAttribute("idx", idx);

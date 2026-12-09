@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title th:text="${deck.title()}">Problems</title>
   <link rel="stylesheet" th:href="@{/style.css}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 <main class="wrap">
@@ -12,15 +15,32 @@
   <h1 th:text="${deck.title()}"></h1>
   <p class="muted" th:text="${deck.description()}"></p>
 
-  <div class="problem-list">
-    <a class="problem-card" th:each="p : ${problems}"
-       th:href="@{/quiz/{d}/{pid}(d=${deck.id()},pid=${p.id()})}">
-      <div class="pc-title" th:text="${p.title()}"></div>
-      <div class="pc-meta">
-        <span th:text="${#lists.size(p.steps())} + ' steps'"></span>
-        <span class="tag" th:each="t : ${p.tags()}" th:text="${t}"></span>
-      </div>
-    </a>
+  <div th:if="${!#lists.isEmpty(problems)}" class="problems-section">
+    <h2 class="section-heading">Problems</h2>
+    <div class="problem-list">
+      <a class="problem-card" th:each="p : ${problems}"
+         th:href="@{/quiz/{d}/{pid}(d=${deck.id()},pid=${p.id()})}">
+        <div class="pc-title" th:text="${p.title()}"></div>
+        <div class="pc-meta">
+          <span th:text="${#lists.size(p.steps())} + ' steps'"></span>
+          <span class="tag" th:each="t : ${p.tags()}" th:text="${t}"></span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div th:if="${!#lists.isEmpty(practiceProblems)}" class="practice-section">
+    <h2 class="section-heading">Practice Mode</h2>
+    <div class="problem-list">
+      <a class="problem-card practice-card" th:each="p : ${practiceProblems}"
+         th:href="@{/quiz/{d}/practice/{pid}(d=${deck.id()},pid=${p.id()})}">
+        <div class="pc-title" th:text="${p.title()}"></div>
+        <div class="pc-meta">
+          <span th:text="${#lists.size(p.steps())} + ' steps'"></span>
+          <span class="tag" th:each="t : ${p.tags()}" th:text="${t}"></span>
+        </div>
+      </a>
+    </div>
   </div>
 </main>
 </body>

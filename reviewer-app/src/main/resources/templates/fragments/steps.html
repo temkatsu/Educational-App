@@ -10,17 +10,21 @@
     <span class="step-of" th:text="|Step ${idx} of ${total}|"></span>
   </div>
 
-  <form th:attr="hx-post=@{/quiz/{d}/{p}/step/{n}(d=${deckId},p=${problemId},n=${idx})}"
+  <form th:attr="hx-post=${formAction + idx}"
         hx-target="closest .step" hx-swap="outerHTML" hx-disabled-elt="find button">
+
+    <!-- ← NEW: carries the seed on practice submissions -->
+    <input type="hidden" name="seed" th:if="${seed != null}" th:value="${seed}">
+
     <div class="input-row">
-      <div class="kbd-hint">Press <kbd>Enter</kbd> to check</div>
       <input type="text" name="answer" autocomplete="off" spellcheck="false"
-        th:value="${value}" placeholder="Type your answer here…"
-        th:classappend="${error != null} ? 'has-error' : ''"
-        class="answer-input">
+             th:value="${value}" placeholder="Type your answer here…"
+             th:classappend="${error != null} ? 'has-error' : ''"
+             class="answer-input">
       <span class="unit" th:if="${step.unit()}" th:text="${step.unit()}"></span>
       <button type="submit" class="check-btn">Check</button>
     </div>
+    <div class="kbd-hint">Press <kbd>Enter</kbd> to check</div>
     <div class="error" th:if="${error}" th:text="${error}"></div>
   </form>
 
@@ -45,20 +49,18 @@
 
 <!-- ============ RESPONSE: solved + next (or done) ============ -->
 <th:block th:fragment="result(step, idx, total, deckId, problemId, userAnswer, nextStep)">
-  
 
-  <!-- out-of-band progress update (delete these 2 lines if it ever misbehaves) -->
-   <div id="progress-text" hx-swap-oob="true"
-     th:text="|Step ${idx} of ${total}|"></div>
   <div id="progress-fill" class="bar" hx-swap-oob="true"
        th:style="'width:' + ${(idx * 100.0) / total} + '%'"></div>
 
   <div th:replace="~{fragments/steps :: solved(${step}, ${idx}, ${userAnswer})}"></div>
 
-  <div th:if="${nextStep != null}"
-       th:replace="~{fragments/steps :: active(${nextStep}, ${idx + 1}, ${total}, ${deckId}, ${problemId}, null, '')}"></div>
+  <!-- th:if lives on the th:block; th:replace lives on the inner div -->
+  <th:block th:if="${nextStep != null}">
+    <div th:replace="~{fragments/steps :: active(${nextStep}, ${idx + 1}, ${total}, ${deckId}, ${problemId}, null, '')}"></div>
+  </th:block>
 
-  <div class="done-card">
+  <div th:if="${nextStep == null}" class="done-card">
     <div class="done-mark">✓</div>
     <div class="done-title">All done! 🎉</div>
     <p>You solved all <span th:text="${total}"></span> steps.</p>

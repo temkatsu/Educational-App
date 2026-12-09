@@ -14,7 +14,8 @@ import java.util.*;
 @Component
 public class ContentLoader {
 
-    public record DeckBundle(Deck deck, List<Problem> problems) {}
+    // ← NEW third field
+    public record DeckBundle(Deck deck, List<Problem> problems, List<PracticeProblem> practiceProblems) {}
 
     private final ObjectMapper mapper = new ObjectMapper();
     private final PathMatchingResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
@@ -22,17 +23,25 @@ public class ContentLoader {
 
     @PostConstruct
     public void load() throws IOException {
-        Map<String, Resource> deckFiles = byFolder("classpath*:content/decks/*/deck.json");
-        Map<String, Resource> problemFiles = byFolder("classpath*:content/decks/*/problems.json");
+        Map<String, Resource> deckFiles     = byFolder("classpath*:content/decks/*/deck.json");
+        Map<String, Resource> problemFiles  = byFolder("classpath*:content/decks/*/problems.json");
+        Map<String, Resource> practiceFiles = byFolder("classpath*:content/decks/*/practice.json"); // ← NEW
 
         for (var entry : deckFiles.entrySet()) {
             Deck deck = read(entry.getValue(), new TypeReference<>() {});
-            Resource pr = problemFiles.get(entry.getKey());
-            List<Problem> problems = pr == null ? List.of() : read(pr, new TypeReference<>() {});
-            decks.put(deck.id(), new DeckBundle(deck, problems));
+
+            Resource pr   = problemFiles.get(entry.getKey());
+            Resource prac = practiceFiles.get(entry.getKey());
+
+            List<Problem> problems         = pr   == null ? List.of() : read(pr,   new TypeReference<>() {});
+            List<PracticeProblem> practice = prac == null ? List.of() : read(prac, new TypeReference<>() {});
+
+            decks.put(deck.id(), new DeckBundle(deck, problems, practice));
         }
         decks.forEach((id, b) ->
-            System.out.println("Loaded deck '" + id + "' with " + b.problems().size() + " problem(s)"));
+            System.out.println("Loaded deck '" + id + "' with "
+                + b.problems().size() + " problem(s) and "
+                + b.practiceProblems().size() + " practice template(s)"));
     }
 
     public Collection<DeckBundle> all() { return decks.values(); }
@@ -48,6 +57,14 @@ public class ContentLoader {
             .filter(p -> p.id().equals(problemId))
             .findFirst()
             .orElseThrow(() -> new NoSuchElementException("Unknown problem: " + problemId));
+    }
+
+    // ← NEW
+    public PracticeProblem getPractice(String deckId, String practiceId) {
+        return get(deckId).practiceProblems().stream()
+            .filter(p -> p.id().equals(practiceId))
+            .findFirst()
+            .orElseThrow(() -> new NoSuchElementException("Unknown practice problem: " + practiceId));
     }
 
     private <T> T read(Resource res, TypeReference<T> type) throws IOException {
